@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://k21e4b7ubfrp"]
+
+[ext_resource type="Script" path="res://Resources/Item.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Carpets"
+weight = 2
+base_price = 40

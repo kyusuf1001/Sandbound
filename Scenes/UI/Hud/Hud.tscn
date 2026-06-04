@@ -1,0 +1,104 @@
+[gd_scene format=3 uid="uid://s8y210re2n4f"]
+
+[ext_resource type="FontFile" uid="uid://c337hmcllgc4x" path="res://Assets/Font/romulus.ttf" id="2_p58to"]
+[ext_resource type="Texture2D" uid="uid://km1dseq53rkw" path="res://Assets/sprites/coin-Sheet.png" id="2_ynf6e"]
+[ext_resource type="Script" uid="uid://bn1fs522b6mlb" path="res://Scenes/UI/Hud/CoinSpin.gd" id="3_coin"]
+[ext_resource type="Texture2D" uid="uid://dkfi2m5nuxu1s" path="res://Assets/sprites/Inventory.png" id="3_p58to"]
+[ext_resource type="Script" uid="uid://b7el4lhwx3ayn" path="res://Scenes/UI/Hud/Hud.gd" id="4_hud"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8d4pc"]
+atlas = ExtResource("2_ynf6e")
+region = Rect2(0, 0, 8, 8)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ynf6e"]
+load_path = "res://.godot/imported/coin-Sheet.png-7a8f49d1d7b6ced63d9e09f7653e426e.ctex"
+
+[sub_resource type="LabelSettings" id="LabelSettings_45mfi"]
+font = ExtResource("2_p58to")
+font_size = 42
+font_color = Color(1, 0.81666666, 0, 1)
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 1)
+
+[node name="Hud" type="Control" unique_id=161624163]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4_hud")
+
+[node name="MC" type="MarginContainer" parent="." unique_id=1940133350]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="Coins" type="Control" parent="MC" unique_id=1282525259]
+layout_mode = 2
+
+[node name="SpinningCoin" type="TextureRect" parent="MC/Coins" unique_id=555151251]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -209.0
+offset_right = -169.0
+offset_bottom = 40.0
+grow_horizontal = 0
+texture = SubResource("AtlasTexture_8d4pc")
+stretch_mode = 4
+script = ExtResource("3_coin")
+sheet = SubResource("CompressedTexture2D_ynf6e")
+
+[node name="Label" type="Label" parent="MC/Coins/SpinningCoin" unique_id=1557404987]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = 6.0
+offset_right = 169.0
+offset_bottom = 36.0
+grow_horizontal = 0
+text = "Gold : 999"
+label_settings = SubResource("LabelSettings_45mfi")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Inventory" type="TextureRect" parent="." unique_id=1146008021]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -300.0
+offset_right = 250.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_p58to")
+stretch_mode = 5
+
+[node name="MC" type="MarginContainer" parent="Inventory" unique_id=1869011812]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 60
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40

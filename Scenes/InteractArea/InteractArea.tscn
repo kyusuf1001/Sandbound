@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cjw7qcjysqup1"]
+
+[ext_resource type="Script" uid="uid://dt7lu25p6jcth" path="res://Scenes/InteractArea/InteractArea.gd" id="1_dqb5c"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bjxoq"]
+
+[node name="InteractArea" type="Area2D" unique_id=357821089]
+script = ExtResource("1_dqb5c")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=5128420]
+shape = SubResource("RectangleShape2D_bjxoq")

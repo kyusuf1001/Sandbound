@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://buyrow1sand"]
+
+[ext_resource type="Script" path="res://Scenes/UI/ShopBuy/BuyRow.gd" id="1_row"]
+[ext_resource type="Texture2D" uid="uid://c2ynbqfb1oq68" path="res://Assets/sprites/buy_button.png" id="2_btn"]
+[ext_resource type="Texture2D" uid="uid://bt2fnd8t6pfu2" path="res://Assets/sprites/buy_amt.png" id="3_amt"]
+[ext_resource type="FontFile" uid="uid://c337hmcllgc4x" path="res://Assets/Font/romulus.ttf" id="4_font"]
+
+[sub_resource type="AtlasTexture" id="ATL_up"]
+atlas = ExtResource("3_amt")
+region = Rect2(0, 0, 8, 4)
+
+[sub_resource type="AtlasTexture" id="ATL_down"]
+atlas = ExtResource("3_amt")
+region = Rect2(0, 4, 8, 4)
+
+[sub_resource type="LabelSettings" id="LS_item"]
+font = ExtResource("4_font")
+font_size = 28
+font_color = Color(0.12, 0.06, 0.03, 1)
+
+[sub_resource type="LabelSettings" id="LS_amt"]
+font = ExtResource("4_font")
+font_size = 28
+font_color = Color(0.12, 0.06, 0.03, 1)
+
+[sub_resource type="LabelSettings" id="LS_cost"]
+font = ExtResource("4_font")
+font_size = 20
+font_color = Color(0.12, 0.06, 0.03, 1)
+
+[node name="BuyRow" type="VBoxContainer"]
+offset_right = 420.0
+offset_bottom = 100.0
+theme_override_constants/separation = 4
+script = ExtResource("1_row")
+
+[node name="TopBar" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ItemLabel" type="Label" parent="TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+text = "Item"
+label_settings = SubResource("LS_item")
+vertical_alignment = 1
+
+[node name="BuyButton" type="TextureButton" parent="TopBar"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+texture_normal = ExtResource("2_btn")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Amt" type="VBoxContainer" parent="TopBar"]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Up" type="TextureButton" parent="TopBar/Amt"]
+custom_minimum_size = Vector2(60, 24)
+layout_mode = 2
+focus_mode = 0
+texture_normal = SubResource("ATL_up")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Number" type="Label" parent="TopBar/Amt"]
+custom_minimum_size = Vector2(60, 28)
+layout_mode = 2
+text = "0"
+label_settings = SubResource("LS_amt")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Down" type="TextureButton" parent="TopBar/Amt"]
+custom_minimum_size = Vector2(60, 24)
+layout_mode = 2
+focus_mode = 0
+texture_normal = SubResource("ATL_down")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="CostLabel" type="Label" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Cost: 0"
+label_settings = SubResource("LS_cost")
+horizontal_alignment = 1

@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://bmb4gqk5bcay7"]
+
+[ext_resource type="Script" path="res://Resources/Item.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Pearls"
+base_price = 120

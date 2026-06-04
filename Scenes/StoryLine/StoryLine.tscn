@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://cjou7r04ht2pe"]
+
+[ext_resource type="Script" uid="uid://c2h3xs1s8sp6b" path="res://Scenes/StoryLine/StoryLine.gd" id="1_f14am"]
+[ext_resource type="FontFile" uid="uid://c337hmcllgc4x" path="res://Assets/Font/romulus.ttf" id="2_10ltq"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_f14am"]
+font = ExtResource("2_10ltq")
+font_size = 58
+
+[node name="StoryLine" type="Control" unique_id=754002581]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_f14am")
+
+[node name="BG" type="ColorRect" parent="." unique_id=520843171]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="LorePic" type="TextureRect" parent="." unique_id=973481706]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 454.0
+stretch_mode = 5
+
+[node name="MC" type="MarginContainer" parent="." unique_id=506633708]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2.0
+offset_top = 1.0
+offset_right = -2.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_bottom = 64
+
+[node name="LoreLabel" type="Label" parent="MC" unique_id=366508]
+layout_mode = 2
+size_flags_vertical = 8
+text = "you was a traverler"
+label_settings = SubResource("LabelSettings_f14am")
+horizontal_alignment = 1
+vertical_alignment = 1

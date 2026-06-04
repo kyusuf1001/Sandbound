@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://shopbuypanel1"]
+
+[ext_resource type="Script" path="res://Scenes/UI/ShopBuy/ShopBuy.gd" id="1_sb"]
+[ext_resource type="Texture2D" uid="uid://dntfvxtnr2qm7" path="res://Assets/sprites/shop_buy.png" id="2_panel"]
+[ext_resource type="FontFile" uid="uid://c337hmcllgc4x" path="res://Assets/Font/romulus.ttf" id="3_font"]
+[ext_resource type="PackedScene" uid="uid://buyrow1sand" path="res://Scenes/UI/ShopBuy/BuyRow.tscn" id="4_row"]
+[ext_resource type="Resource" path="res://Items/Cotton.tres" id="5_cotton"]
+[ext_resource type="Resource" path="res://Items/Pepper.tres" id="6_pepper"]
+[ext_resource type="Resource" path="res://Items/Dates.tres" id="7_dates"]
+
+[sub_resource type="LabelSettings" id="LS_title"]
+font = ExtResource("3_font")
+font_size = 48
+font_color = Color(0.12, 0.06, 0.03, 1)
+
+[sub_resource type="LabelSettings" id="LS_hint"]
+font = ExtResource("3_font")
+font_size = 24
+font_color = Color(0.12, 0.06, 0.03, 1)
+
+[node name="ShopBuy" type="Node"]
+script = ExtResource("1_sb")
+
+[node name="Layer" type="CanvasLayer" parent="."]
+
+[node name="Panel" type="TextureRect" parent="Layer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -300.0
+offset_right = 250.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_panel")
+stretch_mode = 5
+
+[node name="MC" type="MarginContainer" parent="Layer/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 60
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="VBox" type="VBoxContainer" parent="Layer/Panel/MC"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Layer/Panel/MC/VBox"]
+layout_mode = 2
+text = "CAIRO SHOP"
+label_settings = SubResource("LS_title")
+horizontal_alignment = 1
+
+[node name="Row1" parent="Layer/Panel/MC/VBox" instance=ExtResource("4_row")]
+layout_mode = 2
+item = ExtResource("5_cotton")
+
+[node name="Row2" parent="Layer/Panel/MC/VBox" instance=ExtResource("4_row")]
+layout_mode = 2
+item = ExtResource("6_pepper")
+
+[node name="Row3" parent="Layer/Panel/MC/VBox" instance=ExtResource("4_row")]
+layout_mode = 2
+item = ExtResource("7_dates")
+
+[node name="Hint" type="Label" parent="Layer/Panel/MC/VBox"]
+layout_mode = 2
+text = "Press Enter to close"
+label_settings = SubResource("LS_hint")
+horizontal_alignment = 1
